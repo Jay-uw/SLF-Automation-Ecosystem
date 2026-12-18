@@ -1,0 +1,17 @@
+Product icons for the SLF workflow architecture diagram
+
+teams.svg
+Microsoft Teams, Microsoft Office brand assets
+https://res.cdn.office.net/files/fabric-cdn-prod_20230815.002/assets/brand-icons/product/svg/teams_48x1.svg
+
+sharepoint.svg
+Microsoft SharePoint, Microsoft Office brand assets
+https://res.cdn.office.net/files/fabric-cdn-prod_20230815.002/assets/brand-icons/product/svg/sharepoint_48x1.svg
+
+automate.svg
+Microsoft Power Automate, Microsoft Power Platform icons
+https://learn.microsoft.com/en-us/power-platform/guidance/icons
+https://download.microsoft.com/download/498606aa-6d27-4f13-aa5c-1401078c153b/Power-Platform-icons-scalable.zip
+Power Platform/PowerAutomate_scalable.svg
+
+The product icons belong to Microsoft. This diagram shows how these Microsoft products work together.

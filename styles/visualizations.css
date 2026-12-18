@@ -1,0 +1,303 @@
+.viz-content {
+    --viz-rose: #d77878;
+    --viz-silver: #aeb3bb;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    color: var(--ink);
+    font-family: Outfit, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+
+html[data-theme="dark"] .viz-content {
+    --viz-rose: #b64c55;
+    --viz-silver: #646872;
+}
+
+.viz-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+}
+
+.viz-heading h4 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 550;
+    letter-spacing: -.025em;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.viz-heading span {
+    color: var(--muted);
+    font-size: .8125rem;
+}
+
+.viz-note {
+    margin: 0;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--line);
+    font-size: .9rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+    color: var(--muted);
+}
+
+.viz-body {
+    container-type: inline-size;
+    min-width: 0;
+}
+
+/* A continuous path indicates a sequence. Reimbursement states are alternatives. */
+.viz-steps {
+    --symbol-size: 2.375rem;
+    --step-gap: 1.55rem;
+    display: grid;
+    gap: var(--step-gap);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.viz-steps li {
+    display: grid;
+    position: relative;
+    grid-template-columns: var(--symbol-size) 1fr;
+    gap: .875rem;
+    align-items: start;
+}
+
+.viz-steps:not(.viz-statuses) li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--symbol-size) + .25rem);
+    bottom: calc(.25rem - var(--step-gap));
+    left: calc(var(--symbol-size) / 2);
+    border-inline-start: 1px solid var(--strong-line);
+}
+
+.viz-symbol {
+    display: grid;
+    place-items: center;
+    width: var(--symbol-size);
+    height: var(--symbol-size);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 50%;
+}
+
+.viz-steps:not(.viz-statuses) li:nth-child(2) .viz-symbol {
+    background: var(--tint);
+    border-color: transparent;
+    color: var(--accent);
+}
+
+.viz-symbol .ti {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.viz-steps strong,
+.viz-event strong {
+    display: block;
+    font-size: .975rem;
+    line-height: 1.25;
+    font-weight: 550;
+    letter-spacing: -.012em;
+}
+
+.viz-steps p,
+.viz-schedule p {
+    font-size: .875rem;
+    line-height: 1.4;
+    color: var(--muted);
+    margin: .175rem 0 0;
+    text-wrap: pretty;
+}
+
+.viz-statuses {
+    --step-gap: 1rem;
+}
+
+.viz-day {
+    display: grid;
+    position: relative;
+    grid-template-columns: 2.65rem minmax(0, 1fr);
+    grid-template-rows: repeat(12, 1.15rem);
+    margin-block: .625rem 1.75rem;
+    font-size: .8125rem;
+}
+
+.viz-hours {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--muted);
+}
+
+.viz-hours span {
+    display: grid;
+    grid-template-columns: 2.65rem 1fr;
+    align-items: center;
+    line-height: 0;
+}
+
+.viz-hours span::after {
+    content: "";
+    height: 1px;
+    background: var(--strong-line);
+}
+
+.viz-event {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: .25rem;
+    grid-column: 2;
+    grid-row: 2 / 7;
+    padding-inline: .75rem;
+    background: var(--tint);
+    color: var(--accent);
+    border-radius: .75rem;
+}
+
+.viz-event:last-child {
+    grid-row: 9 / 13;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--line);
+}
+
+.viz-schedule p {
+    display: flex;
+    gap: .5rem;
+    align-items: start;
+}
+
+.viz-schedule .ti {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+    color: var(--accent);
+}
+
+.viz-plot {
+    display: grid;
+    gap: .75rem;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Keep anchor destinations stable while the local charts load. */
+.viz-plot:not(.viz-doughnut) { min-height: 14.5rem; }
+
+.viz-canvas {
+    display: none;
+    position: relative;
+    height: 14.5rem;
+    min-width: 0;
+}
+
+.viz-ready .viz-canvas { display: block; }
+
+.viz-doughnut .viz-canvas {
+    width: 100%;
+    height: 10rem;
+}
+
+.viz-values {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.viz-values li {
+    display: flex;
+    justify-content: space-between;
+    padding-block: .5rem;
+}
+
+.viz-ready .viz-values {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.viz-legend {
+    display: grid;
+    justify-self: center;
+    width: min(100%, 15rem);
+}
+
+.viz-legend button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 2.25rem;
+    padding: .25rem .375rem;
+    border: 0;
+    border-radius: .5rem;
+    color: var(--ink);
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+    text-align: start;
+}
+
+.viz-legend button::before {
+    content: "";
+    width: .625rem;
+    height: .625rem;
+    border-radius: 3px;
+    background: var(--key-color);
+    flex: none;
+}
+
+.viz-legend strong {
+    font-weight: 550;
+    margin-inline-start: auto;
+}
+
+.viz-legend button[aria-pressed="false"] {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.viz-legend button[aria-pressed="false"]::before { opacity: .35; }
+.viz-legend button:focus-visible { outline: 2px solid var(--accent); }
+
+@media (hover: hover) and (pointer: fine) {
+    .viz-legend button:hover { background: var(--panel); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .viz-legend button { transition: transform 120ms cubic-bezier(.23, 1, .32, 1); }
+    .viz-legend button:active:not(:focus-visible) { transform: scale(.98); }
+}
+
+@container (min-width: 20rem) {
+    .viz-doughnut.viz-ready { grid-template-columns: 1fr minmax(11rem, 1.22fr); }
+}
+
+@container (max-width: 17rem) {
+    .viz-steps { --symbol-size: 2rem; }
+    .viz-steps li { gap: .625rem; }
+    .viz-event { padding-inline: .5rem; }
+}
